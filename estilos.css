@@ -1,0 +1,425 @@
+/* Fuentes externas */
+@font-face {
+    font-family: "Freckle Face";
+    src: url("fonts/freckle-face-v16-latin-regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Uncial Antiqua";
+    src: url("fonts/UncialAntiqua-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Uncial Antiqua", "Freckle Face", serif;
+    font-synthesis: none;   /* evita negritas falsas: estas fuentes solo tienen peso normal */
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* las secciones no quedan ocultas bajo la cabecera */
+}
+
+body {
+    background-color: #f2f4f3;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #1a1a1a;
+    padding-top: 70px; /* altura de la cabecera fija */
+}
+
+/*Cbecera anclada */
+.Cabecera-anclada {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: royalblue;
+    color: white;
+    display: flex;                /* menú | título | lupa + logo */
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.Cabecera-anclada h1 {
+    font-family: "Freckle Face", Arial, sans-serif;
+    font-size: 2.8rem;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: 3px;
+    flex: 1 1 0;                  /* ocupa el hueco entre los iconos y se centra en él */
+    min-width: 0;
+    white-space: nowrap;
+    text-align: center;
+    text-transform: uppercase;
+    padding-left: clamp(0px, 100vw - 570px, 136px);
+}
+
+/* Lupa + logo, agrupados en la columna derecha */
+.cabecera-derecha {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Logo a la derecha, sobre un recuadro blanco redondeado */
+.header-logo {
+    height: 52px;
+    padding: 4px 8px;
+    background: white;
+    border-radius: 10px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+
+/* Casilla oculta que guarda si el menú está abierto (sigue siendo accesible con teclado) */
+.menu-check {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.menu-apartados {
+    display: block;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+
+}
+
+.menu-apartados svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: lightgray;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.menu-apartados:hover svg {
+    stroke: white;
+}
+
+
+.menu-check:focus-visible + .menu-apartados {
+    outline: 3px solid #1b4f72;
+    outline-offset: 3px;
+}
+
+.menu-botones {
+    display: none;
+    flex-direction: column;       /* botones en vertical */
+    align-items: stretch;
+    gap: 10px;
+    position: absolute;           /* flotan bajo la cabecera, sin fondo propio */
+    top: 82px;
+    left: 20px;
+    width: 190px;
+}
+
+.menu-check:checked ~ .menu-botones {
+    display: flex;
+    animation: menu-sale 0.25s ease;
+}
+
+@keyframes menu-sale {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to   {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-botones a {
+    background-color: #eef1f8;
+    color: #1a1a1a;
+    border: 2px solid royalblue;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.menu-botones a:hover,
+.menu-botones a:focus-visible {
+    background-color: royalblue;
+    color: white;
+    outline: none;
+}
+
+.contenedor-principal {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: none;
+    margin: 30px 0;
+    padding: 0 20px;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+.contenido-principal {
+    background-image: url(img/fondo.jpg);   /*NUEVO etiquetas con el fin de que no se repita el fondo y este centrado*/
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;               /* referencia para el recuadro de detalles */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 35px;
+    padding: 0;
+}
+
+/* Titulo de seccion */
+.contenido-principal h2 {
+    font-family: "Freckle Face", Arial, sans-serif;
+    grid-column: 1 / -1;
+    font-size: 3.2rem;
+    font-weight: normal;
+    text-align: center;
+    color: #000;
+    padding: 12px 0;
+    margin: 30px 0 30px;
+    background: linear-gradient(to right,   /* Gradiente */
+        rgba(160, 200, 228, 0) 0%,
+        rgba(160, 200, 228, 0.65) 25%,
+        rgba(160, 200, 228, 0.65) 75%,
+        rgba(160, 200, 228, 0) 100%);
+}
+
+/* Tarjetas cuadradas */
+.tarjeta-pueblo {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background-color: #222;
+    color: white;
+    border: 2px solid #000;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    z-index: 1;
+}
+
+.tarjeta-pueblo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: #222;
+}
+
+/* Degradado oscuro inferior + el nombre */
+.tarjeta-pueblo > h3 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 20px 14px;
+    font-size: 1.15rem;
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;          /* Cortes cuando el texto excede el nodo*/
+    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+    transition: opacity 0.2s ease;
+}
+
+/* Hover */
+@media (hover: hover) {
+    .tarjeta-pueblo:hover {
+        transform: scale(1.12);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+        z-index: 5;
+    }
+
+    .tarjeta-pueblo:hover > h3 {
+        opacity: 0;
+    }
+}
+
+/* Botón invisible que cubre la tarjeta y abre su recuadro de detalles */
+.abrir {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.tarjeta-pueblo:has(.abrir:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+    transform: scale(1.12);
+    z-index: 5;
+}
+
+.tarjeta-pueblo:has(.abrir:focus-visible) > h3 {
+    opacity: 0;
+}
+
+/*RECUADRO DE DETALLES*/
+.detalles {
+    font-family: "Uncial Antiqua", "Freckle Face", serif;
+    width: min(640px, 90vw);
+    max-height: 85vh;
+    margin: auto;                 /* necesario por el reset "* { margin: 0 }" */
+    padding: 32px 36px 28px;
+    background-color: lightblue;
+    border: 3px solid #000;
+    overflow: auto;
+}
+
+.detalles strong {
+    color: midnightblue;
+}
+
+.detalles::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.detalles h3 {
+    font-family: "Freckle Face", Arial, sans-serif;
+    font-size: 1.7rem;
+    color: midnightblue;
+    margin-bottom: 24px;
+    padding-right: 40px;
+}
+
+.detalles p {
+    font-family: "Uncial Antiqua", "Freckle Face", serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* buscador en la cabeceera (solo visual)*/
+.buscador-cabecera {
+    display: flex;
+    align-items: center;
+}
+
+.lupa {
+    display: block;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.lupa svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: lightgray;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.lupa:hover svg {
+    stroke: white;
+}
+
+.buscador-input {
+    display: none;
+    position: absolute;           /* bajo la cabecera: no tapa el título */
+    top: 82px;
+    right: 20px;
+    width: min(320px, calc(100% - 40px));
+    padding: 10px 14px;
+    border: 2px solid royalblue;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.menu-check:checked ~ .buscador-input {
+    display: block;
+    animation: menu-sale 0.25s ease;
+}
+
+.menu-check:focus-visible ~ .lupa {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet */
+@media (max-width: 992px) {
+    .contenido-principal {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px 20px;
+    }
+    .Cabecera-anclada h1 {
+        font-size: 2.3rem;
+        letter-spacing: 2px;
+        padding-left: clamp(0px, 100vw - 520px, 136px);
+    }
+    .contenido-principal h2 { font-size: 2.4rem; }
+}
+
+/* Móvil grande */
+@media (max-width: 768px) {
+    .contenido-principal {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 15px;
+    }
+    .contenedor-principal { padding: 0 12px; }
+
+    .Cabecera-anclada { padding: 0 12px; }
+    .Cabecera-anclada h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+        padding-left: clamp(0px, 100vw - 430px, 101px);
+    }
+    .cabecera-derecha { gap: 6px; }
+    .header-logo { height: 40px; }
+
+    /* Menú compacto: botones pequeños y estrechos */
+    .menu-botones { top: 78px; left: 12px; width: 150px; gap: 7px; }
+    .menu-botones a { padding: 6px 12px; font-size: 0.9rem; border-radius: 10px; }
+
+    /* El buscador se abre a la derecha, sin chocar con el menú de la izquierda */
+    .buscador-input { top: 78px; right: 12px; width: calc(100% - 190px); min-width: 120px; }
+    .contenido-principal h2 { font-size: 1.8rem; margin: 20px 0; }
+
+    .detalles { padding: 20px; }
+
+    /* background-attachment: fixed falla en muchos móviles */
+    .contenido-principal { background-attachment: scroll; }
+}
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .contenido-principal { grid-template-columns: 1fr; }
+    .header-logo { display: none; }
+    .Cabecera-anclada h1 { font-size: 1.8rem; padding-left: 0; }  /* sin logo: izquierda y derecha miden lo mismo, ya queda centrado */
+    .contenido-principal h2 { font-size: 1.5rem; }
+}
