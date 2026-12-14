@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Málagainfo</title>
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body id="inicio">
+
+        <!--Cabecera-->
+        <header class="Cabecera-anclada">
+
+        <!-- Menú tipo hamburguesa -->
+        <nav class="menu-flotante" aria-label="Secciones">
+            <input type="checkbox" id="menu-abierto" class="menu-check" aria-label="Abrir o cerrar el menú">
+            <label for="menu-abierto" class="menu-apartados">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><line x1="6" y1="10" x2="34" y2="10"/><line x1="6" y1="20" x2="34" y2="20"/><line x1="6" y1="30" x2="34" y2="30"/></svg>
+            </label>
+            <div class="menu-botones">
+                <a href="#ferias">Ferias</a>
+                <a href="#mercadillos">Mercadillos</a>
+                <a href="#lonjas">Lonjas</a>
+            </div>
+        </nav>
+
+            <h1>MÁLAGAINFO</h1>
+
+            <div class="cabecera-derecha">
+            <!-- Lupa-->
+            <div class="buscador-cabecera">
+                <input type="checkbox" id="buscar-abierto" class="menu-check" aria-label="Abrir o cerrar el buscador">
+                <label for="buscar-abierto" class="lupa" title="Buscar">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10"/><line x1="25" y1="25" x2="35" y2="35"/></svg>
+                </label>
+                <!-- Panel desplegable: campo de texto + lista de coincidencias (la rellena el script del final) -->
+                <div class="buscador-panel">
+                    <input type="search" id="buscador-input" class="buscador-input" placeholder="Buscar pueblo..."
+                           autocomplete="off" aria-label="Buscar por nombre">
+                    <ul id="buscador-resultados" class="buscador-resultados" hidden></ul>
+                </div>
+            </div>
+
+            <img src="img/Ayuntamiento de malaga.png" alt="Ciudad de Málaga" class="header-logo"> <!--LOGO-->
+            </div>
+        </header>
+
+        <!--Barra de progreso: la rellena el script del final-->
+        <div class="progreso" id="progreso" data-seccion="1" aria-hidden="true">
+            <div class="progreso-relleno"></div>
+            <div class="banderines"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+        </div>
+
+        <!--Contenedor principal-->
+        <div class="contenedor-principal">
+            <main>
+                <section class="contenido-principal">
+
+                    <h2 id="ferias">FERIAS</h2>                         <!--Seccion 1-->
+
+                    <article class="tarjeta-pueblo">
+                        <img src="img/Sierra de Yeguas.png" onerror="this.onerror=null; this.src='img/defecto.png';" alt="Sierra De Yeguas">
+                        <h3>Sierra De Yeguas</h3>
+                        <button class="abrir" popovertarget="det-sierra-de-yeguas" aria-label="Ver detalles de Sierra De Yeguas"></button>
+
+                        <!-- Recuadro de detalles de esta tarjeta -->
+                        <div class="detalles" id="det-sierra-de-yeguas" popover>
+                            <h3>Sierra De Yeguas</h3>
+                            <button class="cerrar" popovertarget="det-sierra-de-yeguas" popovertargetaction="hide" aria-label="Cerrar detalles">&times;</button>
+                            <p><strong>Tipo:</strong> Recinto Ferial</p>
+                            <p><strong>Titularidad:</strong> Municipal</p>
+                            <p><strong>Gestión:</strong> Municipal</p>
+                            <p><strong>Estado De Las Instalaciones:</strong> Bueno</p>
+                            <p><strong>Accesibilidad:</strong> Con Acceso</p>
+                            <p><strong>Superficie:</strong> 195 M2</p>
+                            <p><strong>Horario:</strong> Entorno Al 24 Por La Noche</p>
+                            <p><strong>Temporada:</strong> Verano</p>
+                            <p><strong>Observaciones:</strong> Gran Accesibilidad</p>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Casares</h3>
+                        <img src="img/Casares.png" alt="">
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Cuevas Bajas</h3>
+                        <img src="img/Cuevas Bajas.png" alt="">
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Campillos</h3>
+                        <img src="img/Campillos.png" alt="">
+                    </article>
+                    <article class="tarjeta-pueblo">
+                        <h3>Alhaurín de la Torre</h3>
+                        <img src="img/defecto.png" alt="">
+                    </article>
+
+
+                    <h2 id="mercadillos">MERCADILLOS</h2>                    <!--Seccion 2-->
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Alfarnate</h3>
+                        <img src="img/Alfarnate.png" onerror="this.onerror=null; this.src='img/defecto.png';" alt="Alfarnate">
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Alcaucín</h3>
+                        <img src="img/Alcaucin.png" onerror="this.onerror=null; this.src='img/defecto.png';" alt="Alcaucín">
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Ardales</h3>
+                        <img src="img/Ardales.png" onerror="this.onerror=null; this.src='img/defecto.png';" alt="Ardales">
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Cuevas de San Marcos</h3>
+                        <img src="img/defecto.png" alt="">
+                    </article>
+
+
+                    <h2 id="lonjas">LONJAS</h2>                    <!--Seccion 3-->
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Garruncha</h3>
+                        <img src="img/Garruncha.png" alt="">
+                    </article>
+
+                    <article class="tarjeta-pueblo">
+                        <h3>Alcañiz</h3>
+                        <img src="img/defecto.png" alt="">
+                    </article>
+
+                </section>
+            </main>
+
+        </div>
+
+
+        <script>
+            /*    MENÚ Y LUPA      */
+            const menu   = document.getElementById('menu-abierto');      // casilla oculta del menú
+            const buscar = document.getElementById('buscar-abierto');    // casilla oculta de la lupa
+            const input  = document.getElementById('buscador-input');    // campo de texto
+            const lista  = document.getElementById('buscador-resultados'); // lista de resultados
+
+            // Al pulsar un apartado del menú, el menú se cierra
+            const enlaces = document.querySelectorAll('.menu-botones a');
+            for (const enlace of enlaces) {
+                enlace.addEventListener('click', function () {
+                    menu.checked = false;
+                });
+            }
+
+            // Si abres el menú se cierra la lupa, y al revés (en movil se tapan)
+            menu.addEventListener('change', function () {
+                if (menu.checked) {
+                    buscar.checked = false;
+                }
+            });
+
+            buscar.addEventListener('change', function () {
+                if (buscar.checked) {
+                    menu.checked = false;
+                    input.value = '';        // campo vacío...
+                    lista.innerHTML = '';    // ...y sin sugerencias hasta que escribas
+                    lista.hidden = true;
+                    input.focus();
+                }
+            });
+
+            // Pulsar fuera de la cabecera cierra el menú y la lupa
+            document.addEventListener('click', function (evento) {
+                if (!evento.target.closest('.Cabecera-anclada')) {
+                    menu.checked = false;
+                    buscar.checked = false;
+                }
+            });
+
+            // La tecla Escape también los cierra
+            document.addEventListener('keydown', function (evento) {
+                if (evento.key === 'Escape') {
+                    menu.checked = false;
+                    buscar.checked = false;
+                }
+            });
+
+
+            /*     BUSCADOR     */
+
+            // Pasa a minusculas y quita las tildes, para que "alcaucin" encuentre "Alcaucín"
+            function limpiar(texto) {
+                return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+
+            /*  Hacemos una lista con todos los pueblos leyendo las tarjetas del HTML.
+            Así, si añades o cambias una tarjeta, el buscador se actualiza solo.*/
+            const pueblos = [];
+            let seccionActual = '';
+            const elementos = document.querySelectorAll('.contenido-principal > h2, .contenido-principal > .tarjeta-pueblo');
+
+            for (const elemento of elementos) {
+                if (elemento.tagName === 'H2') {
+                    seccionActual = elemento.textContent;      // FERIAS, MERCADILLOS o LONJAS
+                } else {
+                    const nombre = elemento.querySelector('h3').textContent.trim();
+                    if (nombre !== '') {                 // las tarjetas vacías no se buscan
+                        pueblos.push({ nombre: nombre, seccion: seccionActual, tarjeta: elemento });
+                    }
+                }
+            }
+
+            let resultados = [];   // pueblos que coinciden con lo escrito
+
+            // Se ejecuta cada vez que escribes una letra
+            function buscarPueblos() {
+                const texto = limpiar(input.value.trim());
+                resultados = [];
+                lista.innerHTML = '';
+
+                if (texto === '') {          // sin texto, no se sugiere nada
+                    lista.hidden = true;
+                    return;
+                }
+
+                for (const pueblo of pueblos) {
+                    if (limpiar(pueblo.nombre).includes(texto)) {
+                        resultados.push(pueblo);
+                    }
+                }
+
+                lista.hidden = false;
+
+                if (resultados.length === 0) {
+                    lista.innerHTML = '<li class="sin-resultados">Sin resultados</li>';
+                    return;
+                }
+
+                for (const pueblo of resultados) {
+                    const li = document.createElement('li');
+                    li.innerHTML = '<span class="res-nombre">' + pueblo.nombre + '</span>' +
+                                   '<span class="res-seccion">' + pueblo.seccion + '</span>';
+                    li.addEventListener('click', function () {
+                        irAlPueblo(pueblo);
+                    });
+                    lista.appendChild(li);
+                }
+            }
+
+            // Baja hasta la tarjeta y la resalta 2 seg y medio
+            function irAlPueblo(pueblo) {
+                buscar.checked = false;     // cierra el buscador
+                pueblo.tarjeta.scrollIntoView({ block: 'center' });
+                pueblo.tarjeta.classList.add('tarjeta-destacada');
+                setTimeout(function () {
+                    pueblo.tarjeta.classList.remove('tarjeta-destacada');
+                }, 2500);
+            }
+
+            input.addEventListener('input', buscarPueblos);
+
+            // Con Enter vas al primer resultado
+            input.addEventListener('keydown', function (evento) {
+                if (evento.key === 'Enter' && resultados.length > 0) {
+                    irAlPueblo(resultados[0]);
+                }
+            });
+
+
+            /*    BARRA DE PROGRESO Y BANDERINES    */
+            const barra   = document.getElementById('progreso');
+            const relleno = document.querySelector('.progreso-relleno');
+            const titulos = document.querySelectorAll('.contenido-principal > h2');
+
+            function actualizarBarra() {
+                // Cuánto se puede bajar en total y cuánto llevas bajado (de 0 a 100 %)
+                const total = document.documentElement.scrollHeight - window.innerHeight;
+                let porcentaje = 0;
+                if (total > 0) {
+                    porcentaje = window.scrollY / total * 100;
+                }
+                if (porcentaje > 100) {
+                    porcentaje = 100;
+                }
+                relleno.style.width = porcentaje + '%';
+
+                // Secciones actuales
+                let seccion = 1;
+                for (let i = 0; i < titulos.length; i++) {
+                    if (titulos[i].getBoundingClientRect().top <= window.innerHeight / 2) {
+                        seccion = i + 1;
+                    }
+                }
+                if (porcentaje >= 98.5) {      // al llegar al final, siempre la última
+                    seccion = titulos.length;
+                }
+                barra.dataset.seccion = seccion;   // el CSS cambia el color de los banderines según este número
+            }
+
+            window.addEventListener('scroll', actualizarBarra);
+            window.addEventListener('resize', actualizarBarra);
+            window.addEventListener('load', actualizarBarra);   // al cargar las imágenes cambia la altura de la página
+            actualizarBarra();
+        </script>
+    </body>
+</html>
